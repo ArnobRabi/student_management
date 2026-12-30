@@ -1,5 +1,5 @@
 // Change this if your FastAPI server runs on a different host/port
-const API_BASE = "http://127.0.0.1:8000/students";
+const API_BASE = "https://student-management-oncg.onrender.com/students";
 
 const statusBox = document.getElementById("status");
 const tableBody = document.getElementById("studentTableBody");
