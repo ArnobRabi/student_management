@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: #f5f7fa;
+      color: #222;
+    }
+    h1, h2 { margin-bottom: 0.75rem; }
+    .card {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.5rem;
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    input, button {
+      padding: 0.6rem;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+    }
+    button:hover { background: #1d4ed8; }
+    button.danger { background: #dc2626; }
+    button.danger:hover { background: #b91c1c; }
+    button.secondary { background: #4b5563; }
+    button.secondary:hover { background: #374151; }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th { background: #f1f5f9; }
+    #status {
+      padding: 0.6rem 0.9rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    #status.ok { display: block; background: #dcfce7; color: #166534; }
+    #status.err { display: block; background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <h1>Student Management</h1>
+  <div id="status"></div>
+
+  <!-- Add Student (POST /students) -->
+  <div class="card">
+    <h2>Add Student</h2>
+    <form id="addForm">
+      <input type="text" id="addName" placeholder="Name" required />
+      <input type="number" id="addAge" placeholder="Age" required />
+      <input type="email" id="addEmail" placeholder="Email" required />
+      <input type="text" id="addRoll" placeholder="Roll" required />
+      <button type="submit">Add Student</button>
+    </form>
+  </div>
+
+  <!-- Update Student by Roll (PATCH /students/{roll}) -->
+  <div class="card">
+    <h2>Update Student (by Roll)</h2>
+    <form id="updateForm">
+      <input type="text" id="updRoll" placeholder="Roll (required)" required />
+      <input type="text" id="updName" placeholder="New Name (optional)" />
+      <input type="number" id="updAge" placeholder="New Age (optional)" />
+      <input type="email" id="updEmail" placeholder="New Email (optional)" />
+      <button type="submit" class="secondary">Update Student</button>
+    </form>
+  </div>
+
+  <!-- View & Delete Students -->
+  <div class="card">
+    <div class="actions">
+      <h2>All Students</h2>
+      <div>
+        <button id="refreshBtn" class="secondary">Refresh</button>
+        <button id="deleteAllBtn" class="danger">Delete All</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Roll</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Email</th>
+          <th>Created At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
